@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>தமிழ்Jobs | TamilJobs — வேலை வாய்ப்பு போர்ட்டல்</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#8B2A3A;
+    --maroon-dark:#6C1F2C;
+    --gold:#D4A017;
+    --gold-light:#F1D48B;
+    --teal:#1F6F5C;
+    --teal-dark:#154F41;
+    --cream:#FBF3E7;
+    --cream-2:#F4E8D6;
+    --ink:#291F1C;
+    --ink-soft:#6b5b52;
+    --card:#FFFFFF;
+    --line:#E7D8BE;
+    --danger:#B23A3A;
+    --radius:14px;
+    --shadow: 0 10px 30px -12px rgba(107,31,44,0.25);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter','Noto Sans Tamil',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,.disp{
+    font-family:'Poppins','Noto Sans Tamil',sans-serif;
+    font-weight:700;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+  ::selection{background:var(--gold-light);}
+
+  /* ===== Kolam pattern background accent ===== */
+  .kolam-strip{
+    height:8px;
+    width:100%;
+    background: repeating-linear-gradient(135deg, var(--gold) 0 10px, var(--maroon) 10px 20px, var(--teal) 20px 30px);
+    opacity:0.9;
+  }
+
+  /* ===== Header ===== */
+  header{
+    background:var(--maroon);
+    color:#fff;
+    position:sticky;top:0;z-index:50;
+    box-shadow:0 4px 18px rgba(0,0,0,0.15);
+  }
+  .header-inner{
+    max-width:1200px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;color:#fff;}
+  .logo .dot{color:var(--gold);}
+  .logo-mark{
+    width:38px;height:38px;border-radius:10px;
+    background:linear-gradient(135deg,var(--gold),#b5820f);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Noto Sans Tamil';font-weight:800;color:var(--maroon-dark);font-size:18px;
+    flex-shrink:0;
+  }
+  nav.mainnav{display:flex;gap:4px;flex-wrap:wrap;}
+  nav.mainnav button{
+    background:transparent;border:none;color:#f2e2c8;
+    padding:9px 14px;border-radius:999px;font-size:14.5px;font-weight:600;
+    transition:.15s;
+  }
+  nav.mainnav button:hover{background:rgba(255,255,255,0.12);color:#fff;}
+  nav.mainnav button.active{background:var(--gold);color:var(--maroon-dark);}
+  .lang-toggle{
+    display:flex;align-items:center;background:rgba(255,255,255,0.14);
+    border-radius:999px;padding:3px;flex-shrink:0;
+  }
+  .lang-toggle button{
+    border:none;background:transparent;color:#f2e2c8;padding:7px 13px;
+    border-radius:999px;font-size:13.5px;font-weight:700;
+  }
+  .lang-toggle button.active{background:#fff;color:var(--maroon);}
+  .header-cta{
+    background:var(--teal);color:#fff;padding:9px 16px;border-radius:999px;
+    font-weight:700;font-size:14px;white-space:nowrap;border:none;
+  }
+  .header-cta:hover{background:var(--teal-dark);}
+  @media(max-width:980px){ nav.mainnav{display:none;} }
+
+  /* mobile nav drawer */
+  .mnav-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 10px;border-radius:8px;}
+  @media(max-width:980px){ .mnav-toggle{display:block;} }
+  .mnav-drawer{display:none;flex-direction:column;gap:2px;background:var(--maroon-dark);padding:10px 18px 16px;}
+  .mnav-drawer.open{display:flex;}
+  .mnav-drawer button{background:transparent;border:none;color:#f2e2c8;text-align:left;padding:10px 6px;font-size:15px;font-weight:600;border-bottom:1px solid rgba(255,255,255,0.08);}
+  .mnav-drawer button.active{color:var(--gold);}
+
+  main{max-width:1200px;margin:0 auto;padding:0 24px 80px;}
+  .view{display:none;animation:fade .35s ease;}
+  .view.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ===== Hero ===== */
+  .hero{
+    padding:56px 0 40px;text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:18px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;background:var(--cream-2);
+    border:1px solid var(--line);color:var(--maroon);padding:6px 14px;border-radius:999px;
+    font-size:13px;font-weight:700;
+  }
+  .hero h1{font-size:44px;max-width:780px;color:var(--ink);}
+  .hero h1 span{color:var(--maroon);}
+  .hero p{max-width:600px;color:var(--ink-soft);font-size:16.5px;margin:0;}
+  .search-bar{
+    margin-top:10px;background:#fff;border-radius:16px;box-shadow:var(--shadow);
+    padding:10px;display:flex;gap:8px;width:100%;max-width:760px;flex-wrap:wrap;
+    border:1px solid var(--line);
+  }
+  .search-bar input, .search-bar select{
+    flex:1;min-width:150px;border:none;outline:none;padding:12px 14px;font-size:14.5px;
+    border-radius:10px;background:var(--cream);font-family:inherit;color:var(--ink);
+  }
+  .search-bar button{
+    background:var(--maroon);color:#fff;border:none;padding:12px 26px;border-radius:10px;
+    font-weight:700;font-size:14.5px;
+  }
+  .search-bar button:hover{background:var(--maroon-dark);}
+  .hero-stats{display:flex;gap:34px;margin-top:22px;flex-wrap:wrap;justify-content:center;}
+  .hero-stats div{text-align:center;}
+  .hero-stats .num{font-family:'Poppins';font-weight:800;font-size:26px;color:var(--maroon);}
+  .hero-stats .lbl{font-size:12.5px;color:var(--ink-soft);font-weight:600;}
+
+  /* ===== Section heading ===== */
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin:56px 0 22px;gap:20px;flex-wrap:wrap;}
+  .sec-head h2{font-size:27px;}
+  .sec-head p{color:var(--ink-soft);margin-top:4px;font-size:14.5px;}
+  .link-more{color:var(--teal);font-weight:700;font-size:14px;white-space:nowrap;}
+
+  /* ===== Categories ===== */
+  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  @media(max-width:800px){.cat-grid{grid-template-columns:repeat(2,1fr);}}
+  .cat-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+    display:flex;flex-direction:column;gap:10px;transition:.2s;cursor:pointer;
+  }
+  .cat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--gold);}
+  .cat-icon{width:42px;height:42px;border-radius:10px;background:var(--cream-2);display:flex;align-items:center;justify-content:center;font-size:21px;}
+  .cat-card h4{font-size:15.5px;}
+  .cat-card .count{font-size:12.5px;color:var(--ink-soft);font-weight:600;}
+
+  /* ===== Ticket-style job card ===== */
+  .job-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:980px){.job-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:640px){.job-grid{grid-template-columns:1fr;}}
+  .job-card{
+    position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px;
+    box-shadow:0 4px 14px -8px rgba(41,31,28,0.15);
+  }
+  .job-card::before, .job-card::after{
+    content:"";position:absolute;width:18px;height:18px;background:var(--cream);
+    border-radius:50%;top:calc(50% + 18px);
+  }
+  .job-card::before{left:-10px;}
+  .job-card::after{right:-10px;}
+  .job-card .perforation{
+    border-top:2px dashed var(--line);margin-top:8px;padding-top:12px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .job-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .job-co{display:flex;gap:10px;align-items:center;}
+  .co-badge{
+    width:44px;height:44px;border-radius:10px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;
+    font-family:'Poppins';
+  }
+  .job-title{font-size:16px;font-weight:700;}
+  .job-co-name{font-size:12.5px;color:var(--ink-soft);font-weight:600;}
+  .featured-tag{background:var(--gold-light);color:#7a5b06;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:6px;white-space:nowrap;}
+  .job-meta{display:flex;gap:8px;flex-wrap:wrap;}
+  .chip{background:var(--cream-2);color:var(--ink);font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:6px;}
+  .chip.type{background:#E6F1EE;color:var(--teal-dark);}
+  .job-salary{font-weight:800;color:var(--maroon);font-size:14.5px;}
+  .job-posted{font-size:11.5px;color:var(--ink-soft);}
+  .apply-btn{background:var(--teal);color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:700;font-size:13px;}
+  .apply-btn:hover{background:var(--teal-dark);}
+
+  /* ===== How it works ===== */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:800px){.steps{grid-template-columns:1fr;}}
+  .step-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;}
+  .step-num{
+    width:34px;height:34px;border-radius:50%;background:var(--maroon);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:14px;font-family:'Poppins';
+  }
+  .step-card h4{font-size:16px;margin-bottom:6px;}
+  .step-card p{font-size:13.5px;color:var(--ink-soft);margin:0;}
+
+  /* ===== CTA banner ===== */
+  .cta-banner{
+    margin-top:60px;background:linear-gradient(120deg,var(--maroon),var(--maroon-dark));
+    border-radius:20px;padding:40px;display:flex;justify-content:space-between;align-items:center;
+    color:#fff;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden;
+  }
+  .cta-banner::after{
+    content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;
+    background:radial-gradient(circle,rgba(212,160,23,0.35),transparent 70%);
+  }
+  .cta-banner h3{font-size:23px;max-width:420px;}
+  .cta-banner p{color:#f0d9c8;margin-top:6px;font-size:14px;}
+  .cta-banner button{background:var(--gold);color:var(--maroon-dark);border:none;padding:13px 26px;border-radius:10px;font-weight:800;font-size:14.5px;}
+
+  footer{background:var(--ink);color:#e8ddd2;margin-top:70px;padding:44px 24px 24px;}
+  .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;}
+  @media(max-width:800px){.footer-inner{grid-template-columns:1fr 1fr;}}
+  footer h5{color:#fff;font-size:14px;margin-bottom:12px;}
+  footer p, footer a{font-size:13px;color:#b9ab9d;line-height:2;}
+  .foot-bottom{max-width:1200px;margin:30px auto 0;border-top:1px solid rgba(255,255,255,0.1);padding-top:18px;font-size:12.5px;color:#8f8177;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  /* ===== Generic page header (non-home views) ===== */
+  .page-head{padding:38px 0 8px;}
+  .page-head h2{font-size:30px;}
+  .page-head p{color:var(--ink-soft);margin-top:6px;font-size:14.5px;max-width:640px;}
+
+  /* ===== Find Jobs layout ===== */
+  .find-layout{display:grid;grid-template-columns:260px 1fr;gap:24px;margin-top:24px;}
+  @media(max-width:860px){.find-layout{grid-template-columns:1fr;}}
+  .filter-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;align-self:start;position:sticky;top:90px;}
+  .filter-card h4{font-size:14.5px;margin-bottom:12px;}
+  .filter-group{margin-bottom:18px;}
+  .filter-group label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:6px;}
+  .filter-group select, .filter-group input{
+    width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--cream);font-size:13.5px;font-family:inherit;color:var(--ink);
+  }
+  .chip-row{display:flex;flex-wrap:wrap;gap:6px;}
+  .chip-toggle{background:var(--cream);border:1px solid var(--line);padding:6px 10px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;}
+  .chip-toggle.on{background:var(--maroon);color:#fff;border-color:var(--maroon);}
+  .find-results-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+  .find-results-head .count{font-weight:700;font-size:14.5px;}
+  .find-job-list{display:flex;flex-direction:column;gap:14px;}
+  .find-job-list .job-card{padding-right:24px;}
+  .find-job-list .job-top{align-items:center;}
+
+  /* ===== Forms (Post Job / Candidates) ===== */
+  .form-shell{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px;margin-top:22px;box-shadow:var(--shadow);}
+  .form-section-title{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:17px;color:var(--maroon);}
+  .form-section-title .num-badge{width:26px;height:26px;border-radius:50%;background:var(--maroon);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;font-family:'Poppins';}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;}
+  @media(max-width:700px){.form-grid{grid-template-columns:1fr;}}
+  .form-grid.full{grid-template-columns:1fr;}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field.span2{grid-column:span 2;}
+  @media(max-width:700px){.field.span2{grid-column:span 1;}}
+  .field label{font-size:13px;font-weight:700;color:var(--ink);}
+  .field .hint{font-size:11.5px;color:var(--ink-soft);font-weight:500;}
+  .field input, .field select, .field textarea{
+    padding:11px 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);
+    font-size:14px;font-family:inherit;color:var(--ink);outline:none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--maroon);background:#fff;}
+  .field textarea{resize:vertical;min-height:90px;}
+
+  .upload-box{
+    border:2px dashed var(--line);border-radius:14px;padding:28px;text-align:center;
+    background:var(--cream);cursor:pointer;transition:.15s;
+  }
+  .upload-box:hover{border-color:var(--gold);background:var(--cream-2);}
+  .upload-box .icon{font-size:30px;margin-bottom:8px;}
+  .upload-box .fname{margin-top:10px;font-weight:700;color:var(--teal-dark);font-size:13.5px;}
+
+  .plan-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  @media(max-width:800px){.plan-choices{grid-template-columns:1fr;}}
+  .plan-choice{border:2px solid var(--line);border-radius:14px;padding:20px;cursor:pointer;position:relative;background:#fff;}
+  .plan-choice.selected{border-color:var(--maroon);background:#FBF1F1;}
+  .plan-choice h4{font-size:16px;}
+  .plan-choice .price{font-family:'Poppins';font-weight:800;font-size:22px;color:var(--maroon);margin:8px 0;}
+  .plan-choice .price span{font-size:12px;color:var(--ink-soft);font-weight:600;}
+  .plan-choice ul{padding-left:18px;margin:10px 0 0;font-size:12.5px;color:var(--ink-soft);}
+  .plan-choice li{margin-bottom:4px;}
+  .best-tag{position:absolute;top:-11px;right:16px;background:var(--gold);color:var(--maroon-dark);font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:999px;}
+
+  .submit-btn{
+    background:var(--maroon);color:#fff;border:none;padding:14px 30px;border-radius:11px;
+    font-weight:800;font-size:15px;width:100%;
+  }
+  .submit-btn:hover{background:var(--maroon-dark);}
+
+  .success-box{
+    background:#EAF6F0;border:1.5px solid #bfe6d3;border-radius:14px;padding:22px 24px;margin-top:20px;
+    display:none;
+  }
+  .success-box.show{display:block;}
+  .success-box .tick{width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px;}
+  .success-box h4{color:var(--teal-dark);font-size:16px;margin-bottom:6px;}
+  .success-box p{font-size:13.5px;color:#345c50;margin:0;}
+  .success-box .ref{font-family:'Poppins';font-weight:800;color:var(--maroon);}
+
+  /* ===== Pricing ===== */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px;}
+  @media(max-width:860px){.price-grid{grid-template-columns:1fr;}}
+  .price-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:28px;position:relative;}
+  .price-card.hi{border-color:var(--maroon);box-shadow:var(--shadow);}
+  .price-card h3{font-size:18px;}
+  .price-card .tagline{font-size:13px;color:var(--ink-soft);margin-top:4px;}
+  .price-card .amount{font-family:'Poppins';font-weight:800;font-size:34px;color:var(--maroon);margin:18px 0 2px;}
+  .price-card .amount span{font-size:13px;color:var(--ink-soft);font-weight:600;}
+  .price-card ul{list-style:none;padding:0;margin:20px 0;display:flex;flex-direction:column;gap:11px;}
+  .price-card li{font-size:13.5px;display:flex;gap:8px;align-items:flex-start;}
+  .price-card li .ok{color:var(--teal);font-weight:800;}
+  .price-card button{width:100%;padding:12px;border-radius:10px;border:none;font-weight:800;font-size:14px;background:var(--cream-2);color:var(--maroon);}
+  .price-card.hi button{background:var(--maroon);color:#fff;}
+
+  /* ===== Track application ===== */
+  .track-box{max-width:560px;margin:26px auto 0;}
+  .track-search{display:flex;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px;}
+  .track-search input{flex:1;border:none;outline:none;padding:10px;font-size:14px;background:transparent;font-family:inherit;}
+  .track-search button{background:var(--teal);color:#fff;border:none;padding:11px 20px;border-radius:9px;font-weight:700;}
+  .timeline{margin-top:30px;display:none;}
+  .timeline.show{display:block;}
+  .t-item{display:flex;gap:14px;padding-bottom:26px;position:relative;}
+  .t-item::before{content:"";position:absolute;left:11px;top:26px;bottom:0;width:2px;background:var(--line);}
+  .t-item:last-child::before{display:none;}
+  .t-dot{width:24px;height:24px;border-radius:50%;background:var(--line);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;font-weight:800;}
+  .t-item.done .t-dot{background:var(--teal);}
+  .t-item.current .t-dot{background:var(--gold);color:var(--maroon-dark);}
+  .t-body h4{font-size:14.5px;}
+  .t-body p{font-size:12.5px;color:var(--ink-soft);margin:3px 0 0;}
+  .track-hint{font-size:12.5px;color:var(--ink-soft);margin-top:10px;text-align:center;}
+
+  .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:center;}
+  .trust-badge{background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;color:var(--ink-soft);}
+
+  section.container-pad{padding-top:6px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kolam-strip"></div>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-mark">த</div>
+      <span data-i18n="brand_en">Tamil<span class="dot">Jobs</span></span>
+    </div>
+    <nav class="mainnav" id="mainnav">
+      <button data-view="home" class="active" data-i18n="nav_home">முகப்பு</button>
+      <button data-view="find" data-i18n="nav_find">வேலை தேடு</button>
+      <button data-view="post" data-i18n="nav_post">வேலை வெளியிடு</button>
+      <button data-view="candidate" data-i18n="nav_candidate">விண்ணப்பதாரர்</button>
+      <button data-view="pricing" data-i18n="nav_pricing">கட்டணத் திட்டம்</button>
+      <button data-view="track" data-i18n="nav_track">நிலை பார்</button>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="lang-toggle">
+        <button id="btn-ta" class="active">தமிழ்</button>
+        <button id="btn-en">EN</button>
+      </div>
+      <button class="header-cta" data-view="post" data-i18n="nav_post_cta">வேலை பதிவிடு</button>
+      <button class="mnav-toggle" id="mnavToggle">☰</button>
+    </div>
+  </div>
+  <div class="mnav-drawer" id="mnavDrawer">
+    <button data-view="home" class="active" data-i18n="nav_home">முகப்பு</button>
+    <button data-view="find" data-i18n="nav_find">வேலை தேடு</button>
+    <button data-view="post" data-i18n="nav_post">வேலை வெளியிடு</button>
+    <button data-view="candidate" data-i18n="nav_candidate">விண்ணப்பதாரர்</button>
+    <button data-view="pricing" data-i18n="nav_pricing">கட்டணத் திட்டம்</button>
+    <button data-view="track" data-i18n="nav_track">நிலை பார்</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HOME VIEW ============ -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <span class="eyebrow" data-i18n="hero_eyebrow">🌴 தமிழ்நாட்டின் #1 வேலை வாய்ப்பு போர்ட்டல்</span>
+      <h1 data-i18n="hero_title">உங்கள் <span data-i18n-inline="hero_title_span">அடுத்த வேலை</span> இங்கே காத்திருக்கிறது</h1>
+      <p data-i18n="hero_sub">சென்னை, மதுரை, கோயம்புத்தூர், திருச்சி உள்ளிட்ட தமிழ்நாடு முழுவதும் உள்ள 1000+ நிறுவனங்களின் வேலை வாய்ப்புகளைக் காணுங்கள்.</p>
+
+      <div class="search-bar">
+        <input id="homeKeyword" type="text" data-i18n-ph="search_keyword_ph" placeholder="வேலை பெயர் / திறமை (எ.கா. Sales, Tailor)">
+        <select id="homeLocation">
+          <option value="" data-i18n="opt_all_locations">அனைத்து இடங்களும்</option>
+          <option>Chennai</option><option>Madurai</option><option>Coimbatore</option>
+          <option>Tiruchirappalli</option><option>Salem</option><option>Tirunelveli</option>
+          <option>Erode</option><option>Vellore</option>
+        </select>
+        <button id="homeSearchBtn" data-i18n="btn_search">வேலை தேடு</button>
+      </div>
+
+      <div class="hero-stats">
+        <div><div class="num">12,480+</div><div class="lbl" data-i18n="stat_jobs">செயலில் உள்ள வேலைகள்</div></div>
+        <div><div class="num">3,600+</div><div class="lbl" data-i18n="stat_companies">பதிவு செய்த நிறுவனங்கள்</div></div>
+        <div><div class="num">85,000+</div><div class="lbl" data-i18n="stat_candidates">பணியாளர் சுயவிவரங்கள்</div></div>
+        <div><div class="num">32</div><div class="lbl" data-i18n="stat_districts">மாவட்டங்கள்</div></div>
+      </div>
+      <div class="badge-row">
+        <span class="trust-badge" data-i18n="badge1">✅ இலவச பதிவு</span>
+        <span class="trust-badge" data-i18n="badge2">🛡️ சரிபார்க்கப்பட்ட நிறுவனங்கள்</span>
+        <span class="trust-badge" data-i18n="badge3">📱 SMS / WhatsApp அறிவிப்பு</span>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="cat_title">பிரபலமான பணி வகைகள்</h2>
+        <p data-i18n="cat_sub">உங்களுக்கு ஏற்ற துறையைத் தேர்ந்தெடுக்கவும்</p>
+      </div>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="feat_title">சிறப்பு வேலை வாய்ப்புகள்</h2>
+        <p data-i18n="feat_sub">இன்று புதிதாகச் சேர்க்கப்பட்ட, நம்பகமான நிறுவனங்களின் காலியிடங்கள்</p>
+      </div>
+      <a class="link-more" data-view="find" data-i18n="feat_more">அனைத்தையும் காண் →</a>
+    </div>
+    <div class="job-grid" id="featuredJobs"></div>
+
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="how_title">இது எப்படி வேலை செய்கிறது</h2>
+        <p data-i18n="how_sub">3 எளிய படிகளில் வேலை பெறுங்கள் அல்லது ஆட்களை பணியமர்த்துங்கள்</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step-card"><div class="step-num">1</div><h4 data-i18n="how1_t">சுயவிவரத்தை உருவாக்குங்கள்</h4><p data-i18n="how1_d">உங்கள் விவரங்கள் & ரெஸ்யூமை பதிவேற்றவும் — 2 நிமிடங்களில் முடியும்.</p></div>
+      <div class="step-card"><div class="step-num">2</div><h4 data-i18n="how2_t">வேலைகளைக் கண்டறியுங்கள்</h4><p data-i18n="how2_d">இடம், சம்பளம், துறை வாரியாக வடிகட்டி பொருத்தமான வேலையைத் தேடுங்கள்.</p></div>
+      <div class="step-card"><div class="step-num">3</div><h4 data-i18n="how3_t">ஒரே கிளிக்கில் விண்ணப்பியுங்கள்</h4><p data-i18n="how3_d">நேரடியாக நிறுவனத்திற்கு விண்ணப்பித்து, நிலையை கண்காணியுங்கள்.</p></div>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <h3 data-i18n="cta_title">உங்கள் நிறுவனத்திற்கு ஆட்கள் தேவையா?</h3>
+        <p data-i18n="cta_sub">இன்றே இலவசமாக வேலை பதிவிட்டு, ஆயிரக்கணக்கான தமிழக பணியாளர்களை சென்றடையுங்கள்.</p>
+      </div>
+      <button data-view="post" data-i18n="cta_btn">இப்போது வேலை பதிவிடு →</button>
+    </div>
+  </section>
+
+  <!-- ============ FIND JOBS VIEW ============ -->
+  <section class="view" id="view-find">
+    <div class="page-head">
+      <h2 data-i18n="find_title">வேலை தேடு</h2>
+      <p data-i18n="find_sub">தமிழ்நாடு முழுவதும் உள்ள ஆயிரக்கணக்கான வேலை வாய்ப்புகளில் இருந்து உங்களுக்கு பொருந்தியதைத் தேர்ந்தெடுங்கள்.</p>
+    </div>
+    <div class="find-layout">
+      <aside class="filter-card">
+        <h4 data-i18n="filter_title">வடிகட்டி</h4>
+        <div class="filter-group">
+          <label data-i18n="filter_keyword">திறமை / பணி பெயர்</label>
+          <input id="filterKeyword" type="text" data-i18n-ph="search_keyword_ph2" placeholder="எ.கா. Driver, Accountant">
+        </div>
+        <div class="filter-group">
+          <label data-i18n="filter_location">இடம்</label>
+          <select id="filterLocation">
+            <option value="" data-i18n="opt_all_locations">அனைத்து இடங்களும்</option>
+            <option>Chennai</option><option>Madurai</option><option>Coimbatore</option>
+            <option>Tiruchirappalli</option><option>Salem</option><option>Tirunelveli</option>
+            <option>Erode</option><option>Vellore</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label data-i18n="filter_category">துறை</label>
+          <select id="filterCategory">
+            <option value="" data-i18n="opt_all_cats">அனைத்து துறைகளும்</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label data-i18n="filter_type">வேலை வகை</label>
+          <div class="chip-row" id="filterTypeChips"></div>
+        </div>
+        <button class="submit-btn" id="applyFilters" data-i18n="btn_apply_filter">வடிகட்டியைப் பயன்படுத்து</button>
+      </aside>
+      <div>
+        <div class="find-results-head">
+          <span class="count" id="resultCount">—</span>
+          <select id="sortJobs" style="padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:#fff;font-family:inherit;">
+            <option value="new" data-i18n="sort_new">புதியது முதலில்</option>
+            <option value="salary" data-i18n="sort_salary">அதிக சம்பளம் முதலில்</option>
+          </select>
+        </div>
+        <div class="find-job-list" id="findJobList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ POST A JOB VIEW ============ -->
+  <section class="view" id="view-post">
+    <div class="page-head">
+      <h2 data-i18n="post_title">வேலை வெளியிடுங்கள்</h2>
+      <p data-i18n="post_sub">உங்கள் நிறுவன விவரங்கள் மற்றும் வேலை தகவல்களை நிரப்பி, சரியான பணியாளர்களை விரைவாகக் கண்டறியுங்கள்.</p>
+    </div>
+    <div class="form-shell">
+      <form id="postJobForm">
+        <div class="form-section-title"><span class="num-badge">1</span><span data-i18n="post_sec1">நிறுவன விவரங்கள்</span></div>
+        <div class="form-grid">
+          <div class="field"><label data-i18n="lbl_company_name">நிறுவனத்தின் பெயர்</label><input required type="text" placeholder="Sri Lakshmi Textiles Pvt Ltd"></div>
+          <div class="field"><label data-i18n="lbl_industry">தொழில் துறை</label>
+            <select id="postIndustry" required></select>
+          </div>
+          <div class="field"><label data-i18n="lbl_contact_person">தொடர்பு நபர்</label><input required type="text" placeholder="R. Kannan"></div>
+          <div class="field"><label data-i18n="lbl_designation">பதவி</label><input type="text" placeholder="HR Manager"></div>
+          <div class="field"><label data-i18n="lbl_email">மின்னஞ்சல்</label><input required type="email" placeholder="[email protected]"></div>
+          <div class="field"><label data-i18n="lbl_phone">தொலைபேசி எண் / WhatsApp</label><input required type="tel" placeholder="98765 43210"></div>
+          <div class="field"><label data-i18n="lbl_city">நகரம் / மாவட்டம்</label>
+            <select id="postCity" required></select>
+          </div>
+          <div class="field"><label data-i18n="lbl_website">இணையதளம் (விருப்பம்)</label><input type="text" placeholder="www.yourcompany.com"></div>
+          <div class="field span2"><label data-i18n="lbl_about">நிறுவனத்தைப் பற்றி</label><textarea placeholder="உங்கள் நிறுவனத்தைப் பற்றி சுருக்கமாக எழுதுங்கள்..."></textarea></div>
+        </div>
+
+        <div class="form-section-title"><span class="num-badge">2</span><span data-i18n="post_sec2">வேலை விவரங்கள்</span></div>
+        <div class="form-grid">
+          <div class="field"><label data-i18n="lbl_job_title">பணி பெயர்</label><input required type="text" placeholder="Textile Machine Operator"></div>
+          <div class="field"><label data-i18n="lbl_category">துறை வகை</label>
+            <select id="postCategory" required></select>
+          </div>
+          <div class="field"><label data-i18n="lbl_job_type">வேலை வகை</label>
+            <select required>
+              <option data-i18n="jt_full">முழு நேரம்</option>
+              <option data-i18n="jt_part">பகுதி நேரம்</option>
+              <option data-i18n="jt_contract">ஒப்பந்த அடிப்படை</option>
+              <option data-i18n="jt_internship">பயிற்சி (Internship)</option>
+              <option data-i18n="jt_daily">தினக்கூலி</option>
+            </select>
+          </div>
+          <div class="field"><label data-i18n="lbl_experience">அனுபவம் தேவை</label>
+            <select>
+              <option data-i18n="exp_fresher">புதியவர் (Fresher)</option>
+              <option>1-2 <span data-i18n-inline="yrs">ஆண்டுகள்</span></option>
+              <option>3-5 <span data-i18n-inline="yrs">ஆண்டுகள்</span></option>
+              <option>5+ <span data-i18n-inline="yrs">ஆண்டுகள்</span></option>
+            </select>
+          </div>
+          <div class="field"><label data-i18n="lbl_salary_min">குறைந்தபட்ச சம்பளம் (₹/மாதம்)</label><input type="number" placeholder="12000"></div>
+          <div class="field"><label data-i18n="lbl_salary_max">அதிகபட்ச சம்பளம் (₹/மாதம்)</label><input type="number" placeholder="18000"></div>
+          <div class="field"><label data-i18n="lbl_vacancies">காலியிடங்கள் எண்ணிக்கை</label><input type="number" placeholder="5"></div>
+          <div class="field"><label data-i18n="lbl_deadline">விண்ணப்ப கடைசி தேதி</label><input type="date"></div>
+          <div class="field span2"><label data-i18n="lbl_skills">தேவையான திறமைகள் (காமா பிரித்து)</label><input type="text" placeholder="Sewing Machine, Quality Check, Team Work"></div>
+          <div class="field span2"><label data-i18n="lbl_description">பணி விவரம்</label><textarea placeholder="வேலையின் பொறுப்புகள், தகுதிகள் மற்றும் பலன்களை விவரிக்கவும்..."></textarea></div>
+        </div>
+
+        <div class="form-section-title"><span class="num-badge">3</span><span data-i18n="post_sec3">திட்டத்தைத் தேர்ந்தெடுங்கள்</span></div>
+        <div class="plan-choices" id="postPlanChoices"></div>
+
+        <div style="max-width:340px;margin:28px auto 0;">
+          <button type="submit" class="submit-btn" data-i18n="btn_post_job">வேலையை வெளியிடு</button>
+        </div>
+      </form>
+      <div class="success-box" id="postSuccessBox">
+        <div class="tick">✓</div>
+        <h4 data-i18n="post_success_t">வேலை வெற்றிகரமாக வெளியிடப்பட்டது!</h4>
+        <p data-i18n="post_success_d1">உங்கள் குறிப்பு எண்: <span class="ref" id="postRefId">TJ-00000</span></p>
+        <p data-i18n="post_success_d2">எங்கள் குழு 24 மணி நேரத்தில் உங்கள் பதிவை சரிபார்த்து, வேலையை நேரடியாக வெளியிடும். மேலும் தகவலுக்கு உங்கள் மின்னஞ்சலை பரிசோதிக்கவும்.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CANDIDATE / RESUME VIEW ============ -->
+  <section class="view" id="view-candidate">
+    <div class="page-head">
+      <h2 data-i18n="cand_title">உங்கள் சுயவிவரத்தை உருவாக்குங்கள்</h2>
+      <p data-i18n="cand_sub">உங்கள் விவரங்களை நிரப்பி, ரெஸ்யூமை பதிவேற்றி, நிறுவனங்களால் எளிதாகக் கண்டுபிடிக்கப்படுங்கள்.</p>
+    </div>
+    <div class="form-shell">
+      <form id="candidateForm">
+        <div class="form-section-title"><span class="num-badge">1</span><span data-i18n="cand_sec1">தனிப்பட்ட விவரங்கள்</span></div>
+        <div class="form-grid">
+          <div class="field"><label data-i18n="lbl_full_name">முழு பெயர்</label><input required type="text" placeholder="S. Kaviya"></div>
+          <div class="field"><label data-i18n="lbl_dob">பிறந்த தேதி</label><input type="date"></div>
+          <div class="field"><label data-i18n="lbl_gender">பாலினம்</label>
+            <select><option data-i18n="g_male">ஆண்</option><option data-i18n="g_female">பெண்</option><option data-i18n="g_other">மற்றவை</option></select>
+          </div>
+          <div class="field"><label data-i18n="lbl_mobile">மொபைல் எண்</label><input required type="tel" placeholder="90000 12345"></div>
+          <div class="field"><label data-i18n="lbl_email">மின்னஞ்சல்</label><input required type="email" placeholder="[email protected]"></div>
+          <div class="field"><label data-i18n="lbl_city">வசிக்கும் நகரம்</label>
+            <select id="candCity" required></select>
+          </div>
+          <div class="field span2"><label data-i18n="lbl_address">முழு முகவரி</label><textarea placeholder="வீட்டு எண், தெரு, ஊர், மாவட்டம், பின்கோடு"></textarea></div>
+        </div>
+
+        <div class="form-section-title"><span class="num-badge">2</span><span data-i18n="cand_sec2">கல்வி & பணி விவரம்</span></div>
+        <div class="form-grid">
+          <div class="field"><label data-i18n="lbl_qualification">கல்வித் தகுதி</label>
+            <select>
+              <option>10th / SSLC</option><option>12th / HSC</option><option>ITI / Diploma</option>
+              <option>B.Sc / B.A / B.Com</option><option>B.E / B.Tech</option><option>M.E / M.Tech / MBA</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field"><label data-i18n="lbl_experience_yrs">பணி அனுபவம் (ஆண்டுகள்)</label><input type="number" placeholder="2"></div>
+          <div class="field"><label data-i18n="lbl_pref_category">விருப்பமான துறை</label>
+            <select id="candCategory"></select>
+          </div>
+          <div class="field"><label data-i18n="lbl_expected_salary">எதிர்பார்க்கும் சம்பளம் (₹/மாதம்)</label><input type="number" placeholder="15000"></div>
+          <div class="field span2"><label data-i18n="lbl_key_skills">முக்கிய திறமைகள் (காமா பிரித்து)</label><input type="text" placeholder="Tally, Excel, Customer Service, Tamil Typing"></div>
+        </div>
+
+        <div class="form-section-title"><span class="num-badge">3</span><span data-i18n="cand_sec3">ரெஸ்யூமை பதிவேற்றவும்</span></div>
+        <div class="form-grid full">
+          <div class="field">
+            <div class="upload-box" id="resumeUploadBox">
+              <div class="icon">📄</div>
+              <div data-i18n="upload_txt1"><strong data-i18n="upload_txt1b">கிளிக் செய்து பதிவேற்றவும்</strong> அல்லது இழுத்து விடவும்</div>
+              <div class="hint" data-i18n="upload_hint">PDF, DOC, DOCX — அதிகபட்சம் 5MB</div>
+              <input type="file" id="resumeFileInput" accept=".pdf,.doc,.docx" style="display:none;">
+              <div class="fname" id="resumeFileName"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="max-width:340px;margin:10px auto 0;">
+          <button type="submit" class="submit-btn" data-i18n="btn_create_profile">சுயவிவரத்தை உருவாக்கு</button>
+        </div>
+      </form>
+      <div class="success-box" id="candSuccessBox">
+        <div class="tick">✓</div>
+        <h4 data-i18n="cand_success_t">சுயவிவரம் வெற்றிகரமாக உருவாக்கப்பட்டது!</h4>
+        <p data-i18n="cand_success_d1">உங்கள் விண்ணப்பதாரர் ஐடி: <span class="ref" id="candRefId">CN-00000</span></p>
+        <p data-i18n="cand_success_d2">உங்கள் திறமைக்கு பொருந்தும் வேலை வாய்ப்புகள் கிடைத்தவுடன் SMS / WhatsApp மூலம் தெரிவிக்கப்படும்.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING VIEW ============ -->
+  <section class="view" id="view-pricing">
+    <div class="page-head" style="text-align:center;">
+      <h2 data-i18n="price_title">வேலை பதிவிட கட்டணத் திட்டங்கள்</h2>
+      <p style="margin-left:auto;margin-right:auto;" data-i18n="price_sub">உங்கள் தேவைக்கு ஏற்ற திட்டத்தைத் தேர்ந்தெடுத்து, சரியான பணியாளர்களை விரைவாகக் கண்டறியுங்கள்.</p>
+    </div>
+    <div class="price-grid" id="pricingGrid"></div>
+    <div class="sec-head" style="margin-top:60px;">
+      <div><h2 style="font-size:22px;" data-i18n="faq_title">அடிக்கடி கேட்கப்படும் கேள்விகள்</h2></div>
+    </div>
+    <div id="faqList" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </section>
+
+  <!-- ============ TRACK / FOLLOW-UP VIEW ============ -->
+  <section class="view" id="view-track">
+    <div class="page-head" style="text-align:center;">
+      <h2 data-i18n="track_title">உங்கள் விண்ணப்ப நிலையைப் பாருங்கள்</h2>
+      <p style="margin-left:auto;margin-right:auto;" data-i18n="track_sub">உங்கள் குறிப்பு எண் (Reference ID) அல்லது பதிவு செய்த மொபைல் எண்ணை உள்ளிடவும்.</p>
+    </div>
+    <div class="track-box">
+      <div class="track-search">
+        <input id="trackInput" type="text" placeholder="TJ-10234 / CN-10056 / 90000 12345">
+        <button id="trackBtn" data-i18n="btn_track">நிலை பார்</button>
+      </div>
+      <p class="track-hint" data-i18n="track_hint">உதாரணத்திற்கு <strong>TJ-10234</strong> அல்லது <strong>CN-10056</strong> என தட்டச்சு செய்து பாருங்கள்.</p>
+      <div class="timeline" id="trackTimeline"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="logo" style="margin-bottom:10px;">
+        <div class="logo-mark">த</div>
+        <span style="color:#fff;">Tamil<span style="color:var(--gold);">Jobs</span></span>
+      </div>
+      <p data-i18n="foot_about">தமிழ்நாட்டின் முன்னணி இருமொழி (தமிழ் + English) வேலை வாய்ப்பு போர்ட்டல். நிறுவனங்களையும் திறமையான பணியாளர்களையும் இணைக்கிறோம்.</p>
+    </div>
+    <div>
+      <h5 data-i18n="foot_h1">பணி தேடுபவர்</h5>
+      <p><a data-view="find" data-i18n="foot_l1">வேலை தேடு</a></p>
+      <p><a data-view="candidate" data-i18n="foot_l2">சுயவிவரம் உருவாக்கு</a></p>
+      <p><a data-view="track" data-i18n="foot_l3">விண்ணப்ப நிலை</a></p>
+    </div>
+    <div>
+      <h5 data-i18n="foot_h2">பணியமர்த்துபவர்</h5>
+      <p><a data-view="post" data-i18n="foot_l4">வேலை பதிவிடு</a></p>
+      <p><a data-view="pricing" data-i18n="foot_l5">கட்டணத் திட்டங்கள்</a></p>
+    </div>
+    <div>
+      <h5 data-i18n="foot_h3">தொடர்பு</h5>
+      <p>📞 +91 044-4200 5678</p>
+      <p>✉️ [email protected]</p>
+      <p data-i18n="foot_addr">சென்னை, தமிழ்நாடு</p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span data-i18n="foot_copy">© 2026 TamilJobs. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</span>
+    <span data-i18n="foot_made">🌴 தமிழகத்திற்காக, தமிழகத்துடன் உருவாக்கப்பட்டது</span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   DATA
+============================================================ */
+const CATEGORIES = [
+  {en:"IT & Software", ta:"தகவல் தொழில்நுட்பம்", icon:"💻", count:2140},
+  {en:"Textile & Garments", ta:"ஜவுளி & ஆடை", icon:"🧵", count:1860},
+  {en:"Sales & Marketing", ta:"விற்பனை & மார்க்கெட்டிங்", icon:"📈", count:1520},
+  {en:"Teaching / Education", ta:"கல்வி / ஆசிரியர்", icon:"📚", count:980},
+  {en:"Driving / Logistics", ta:"ஓட்டுநர் / போக்குவரத்து", icon:"🚚", count:760},
+  {en:"Healthcare / Nursing", ta:"சுகாதாரம் / நர்சிங்", icon:"🏥", count:640},
+  {en:"BPO / Customer Care", ta:"BPO / வாடிக்கையாளர் சேவை", icon:"🎧", count:1120},
+  {en:"Government / PSU", ta:"அரசு / பொதுத்துறை", icon:"🏛️", count:410},
+];
+
+const COMPANIES = [
+  {en:"Zoho Corporation", ta:"ஜோஹோ கார்ப்பரேஷன்", color:"#8B2A3A", init:"Z"},
+  {en:"Sri Lakshmi Textiles", ta:"ஸ்ரீ லக்ஷ்மி டெக்ஸ்டைல்ஸ்", color:"#1F6F5C", init:"S"},
+  {en:"TVS Motor Company", ta:"டி.வி.எஸ். மோட்டார்", color:"#D4A017", init:"T"},
+  {en:"Cognizant Chennai", ta:"காக்னிசன்ட் சென்னை", color:"#3B5BA5", init:"C"},
+  {en:"Dinamalar Media", ta:"தினமலர் மீடியா", color:"#8B2A3A", init:"D"},
+  {en:"Saveetha Hospitals", ta:"சாவீதா மருத்துவமனை", color:"#1F6F5C", init:"S"},
+  {en:"Ashok Leyland", ta:"அசோக் லேலண்ட்", color:"#6C1F2C", init:"A"},
+  {en:"Sakthi Sugars Ltd", ta:"சக்தி சர்க்கரை நிறுவனம்", color:"#D4A017", init:"S"},
+  {en:"Roots Industries", ta:"ரூட்ஸ் இண்டஸ்ட்ரீஸ்", color:"#3B5BA5", init:"R"},
+  {en:"Madurai Silks", ta:"மதுரை சில்க்ஸ்", color:"#8B2A3A", init:"M"},
+];
+
+const JOB_TYPES = [
+  {en:"Full-time", ta:"முழு நேரம்"},
+  {en:"Part-time", ta:"பகுதி நேரம்"},
+  {en:"Contract", ta:"ஒப்பந்தம்"},
+  {en:"Daily Wage", ta:"தினக்கூலி"},
+];
+
+const CITIES = ["Chennai","Madurai","Coimbatore","Tiruchirappalli","Salem","Tirunelveli","Erode","Vellore","Thanjavur","Karur"];
+
+const JOBS = [
+  {titleEn:"Textile Machine Operator", titleTa:"ஜவுளி இயந்திர இயக்குநர்", co:1, cat:1, city:"Coimbatore", type:0, min:11000, max:15000, days:1, featured:true},
+  {titleEn:"Junior Software Engineer", titleTa:"ஜூனியர் மென்பொருள் பொறியாளர்", co:0, cat:0, city:"Chennai", type:0, min:25000, max:40000, days:0, featured:true},
+  {titleEn:"Sales Executive - Two Wheelers", titleTa:"விற்பனை நிர்வாகி - இருசக்கர வாகனம்", co:2, cat:2, city:"Madurai", type:0, min:14000, max:22000, days:2, featured:true},
+  {titleEn:"Customer Support (Tamil/English)", titleTa:"வாடிக்கையாளர் ஆதரவு (தமிழ்/ஆங்கிலம்)", co:3, cat:6, city:"Chennai", type:0, min:16000, max:24000, days:0, featured:true},
+  {titleEn:"Content Writer - Tamil", titleTa:"உள்ளடக்க எழுத்தாளர் - தமிழ்", co:4, cat:0, city:"Chennai", type:1, min:12000, max:18000, days:3, featured:false},
+  {titleEn:"Staff Nurse", titleTa:"பணியாளர் நர்ஸ்", co:5, cat:5, city:"Chennai", type:0, min:18000, max:26000, days:1, featured:true},
+  {titleEn:"Heavy Vehicle Driver", titleTa:"கனரக வாகன ஓட்டுநர்", co:6, cat:4, city:"Tiruchirappalli", type:0, min:15000, max:20000, days:4, featured:false},
+  {titleEn:"Field Sales Officer - Sugar Distribution", titleTa:"கள விற்பனை அதிகாரி - சர்க்கரை விநியோகம்", co:7, cat:2, city:"Erode", type:0, min:13000, max:19000, days:5, featured:false},
+  {titleEn:"Diesel Mechanic Trainee", titleTa:"டீசல் மெக்கானிக் பயிற்சியாளர்", co:8, cat:4, city:"Coimbatore", type:3, min:9000, max:12000, days:2, featured:false},
+  {titleEn:"Handloom Weaving Supervisor", titleTa:"கைத்தறி நெசவு மேற்பார்வையாளர்", co:9, cat:1, city:"Madurai", type:0, min:16000, max:22000, days:1, featured:true},
+  {titleEn:"School Teacher - Maths (Tamil Medium)", titleTa:"பள்ளி ஆசிரியர் - கணிதம் (தமிழ் வழி)", co:5, cat:3, city:"Salem", type:0, min:15000, max:23000, days:6, featured:false},
+  {titleEn:"Accountant - Tally & GST", titleTa:"கணக்காளர் - டேலி & ஜிஎஸ்டி", co:1, cat:2, city:"Vellore", type:0, min:14000, max:20000, days:3, featured:false},
+  {titleEn:"Data Entry Operator (Tamil Typing)", titleTa:"தரவு உள்ளீட்டு ஆபரேட்டர் (தமிழ் தட்டச்சு)", co:3, cat:6, city:"Tirunelveli", type:2, min:10000, max:14000, days:0, featured:false},
+  {titleEn:"Retail Store Manager - Silk Sarees", titleTa:"சில்லறை கடை மேலாளர் - பட்டு புடவைகள்", co:9, cat:2, city:"Thanjavur", type:0, min:20000, max:28000, days:2, featured:false},
+  {titleEn:"Junior Accounts Assistant (Govt Aided)", titleTa:"ஜூனியர் கணக்கு உதவியாளர் (அரசு உதவி பெறும்)", co:7, cat:7, city:"Chennai", type:0, min:19000, max:27000, days:7, featured:false},
+  {titleEn:"Full Stack Developer - React/Node", titleTa:"முழு அடுக்கு டெவலப்பர் - React/Node", co:0, cat:0, city:"Coimbatore", type:0, min:35000, max:55000, days:1, featured:true},
+];
+
+const PLANS = [
+  {key:"free", nameEn:"Free Trial", nameTa:"இலவச சோதனை", price:0, unit:"", period:"7 நாட்கள்",
+    featEn:["1 active job post","Basic visibility","Email support"],
+    featTa:["1 வேலை பதிவு","அடிப்படை காட்சி","மின்னஞ்சல் ஆதரவு"]},
+  {key:"standard", nameEn:"Standard", nameTa:"ஸ்டாண்டர்ட்", price:999, unit:"/மாதம்", period:"30 நாட்கள்", best:true,
+    featEn:["5 active job posts","Featured badge on 2 jobs","Resume access - 50 profiles","WhatsApp + Email support"],
+    featTa:["5 வேலை பதிவுகள்","2 வேலைகளுக்கு சிறப்பு பேட்ஜ்","50 ரெஸ்யூம் அணுகல்","WhatsApp + மின்னஞ்சல் ஆதரவு"]},
+  {key:"premium", nameEn:"Premium", nameTa:"பிரீமியம்", price:2999, unit:"/மாதம்", period:"60 நாட்கள்",
+    featEn:["Unlimited job posts","Top of search results","Full resume database access","Dedicated HR consultant"],
+    featTa:["வரம்பற்ற வேலை பதிவுகள்","தேடல் பட்டியலின் மேல் இடம்","முழு ரெஸ்யூம் தரவுத்தளம்","தனி HR ஆலோசகர்"]},
+];
+
+const FAQS = [
+  {qEn:"Do I need to pay to search for jobs?", qTa:"வேலை தேட கட்டணம் கட்ட வேண்டுமா?",
+   aEn:"No, browsing and applying to jobs is completely free for candidates.", aTa:"இல்லை, வேலை தேடுவதும் விண்ணப்பிப்பதும் பணியாளர்களுக்கு முற்றிலும் இலவசம்."},
+  {qEn:"How long does job approval take?", qTa:"வேலை ஒப்புதலுக்கு எவ்வளவு நேரம் ஆகும்?",
+   aEn:"Our team reviews and publishes every job posting within 24 hours.", aTa:"எங்கள் குழு 24 மணி நேரத்திற்குள் ஒவ்வொரு வேலை பதிவையும் சரிபார்த்து வெளியிடும்."},
+  {qEn:"Can I upgrade my plan later?", qTa:"பின்னர் என் திட்டத்தை மேம்படுத்த முடியுமா?",
+   aEn:"Yes, you can upgrade from Free to Standard or Premium anytime from your dashboard.", aTa:"ஆம், நீங்கள் எந்நேரமும் உங்கள் டாஷ்போர்டில் இருந்து திட்டத்தை மேம்படுத்தலாம்."},
+];
+
+/* ============================================================
+   TRANSLATIONS (static UI strings)
+============================================================ */
+const I18N = {
+ta:{
+ brand_en:"Tamil<span class=\"dot\">Jobs</span>", nav_home:"முகப்பு", nav_find:"வேலை தேடு", nav_post:"வேலை வெளியிடு",
+ nav_candidate:"விண்ணப்பதாரர்", nav_pricing:"கட்டணத் திட்டம்", nav_track:"நிலை பார்", nav_post_cta:"வேலை பதிவிடு",
+ hero_eyebrow:"🌴 தமிழ்நாட்டின் #1 வேலை வாய்ப்பு போர்ட்டல்",
+ hero_title:"உங்கள் <span data-i18n-inline=\"hero_title_span\">அடுத்த வேலை</span> இங்கே காத்திருக்கிறது",
+ hero_title_span:"அடுத்த வேலை",
+ hero_sub:"சென்னை, மதுரை, கோயம்புத்தூர், திருச்சி உள்ளிட்ட தமிழ்நாடு முழுவதும் உள்ள 1000+ நிறுவனங்களின் வேலை வாய்ப்புகளைக் காணுங்கள்.",
+ search_keyword_ph:"வேலை பெயர் / திறமை (எ.கா. Sales, Tailor)",
+ opt_all_locations:"அனைத்து இடங்களும்", btn_search:"வேலை தேடு",
+ stat_jobs:"செயலில் உள்ள வேலைகள்", stat_companies:"பதிவு செய்த நிறுவனங்கள்", stat_candidates:"பணியாளர் சுயவிவரங்கள்", stat_districts:"மாவட்டங்கள்",
+ badge1:"✅ இலவச பதிவு", badge2:"🛡️ சரிபார்க்கப்பட்ட நிறுவனங்கள்", badge3:"📱 SMS / WhatsApp அறிவிப்பு",
+ cat_title:"பிரபலமான பணி வகைகள்", cat_sub:"உங்களுக்கு ஏற்ற துறையைத் தேர்ந்தெடுக்கவும்",
+ feat_title:"சிறப்பு வேலை வாய்ப்புகள்", feat_sub:"இன்று புதிதாகச் சேர்க்கப்பட்ட, நம்பகமான நிறுவனங்களின் காலியிடங்கள்", feat_more:"அனைத்தையும் காண் →",
+ how_title:"இது எப்படி வேலை செய்கிறது", how_sub:"3 எளிய படிகளில் வேலை பெறுங்கள் அல்லது ஆட்களை பணியமர்த்துங்கள்",
+ how1_t:"சுயவிவரத்தை உருவாக்குங்கள்", how1_d:"உங்கள் விவரங்கள் & ரெஸ்யூமை பதிவேற்றவும் — 2 நிமிடங்களில் முடியும்.",
+ how2_t:"வேலைகளைக் கண்டறியுங்கள்", how2_d:"இடம், சம்பளம், துறை வாரியாக வடிகட்டி பொருத்தமான வேலையைத் தேடுங்கள்.",
+ how3_t:"ஒரே கிளிக்கில் விண்ணப்பியுங்கள்", how3_d:"நேரடியாக நிறுவனத்திற்கு விண்ணப்பித்து, நிலையை கண்காணியுங்கள்.",
+ cta_title:"உங்கள் நிறுவனத்திற்கு ஆட்கள் தேவையா?", cta_sub:"இன்றே இலவசமாக வேலை பதிவிட்டு, ஆயிரக்கணக்கான தமிழக பணியாளர்களை சென்றடையுங்கள்.", cta_btn:"இப்போது வேலை பதிவிடு →",
+ find_title:"வேலை தேடு", find_sub:"தமிழ்நாடு முழுவதும் உள்ள ஆயிரக்கணக்கான வேலை வாய்ப்புகளில் இருந்து உங்களுக்கு பொருந்தியதைத் தேர்ந்தெடுங்கள்.",
+ filter_title:"வடிகட்டி", filter_keyword:"திறமை / பணி பெயர்", search_keyword_ph2:"எ.கா. Driver, Accountant",
+ filter_location:"இடம்", filter_category:"துறை", opt_all_cats:"அனைத்து துறைகளும்", filter_type:"வேலை வகை", btn_apply_filter:"வடிகட்டியைப் பயன்படுத்து",
+ sort_new:"புதியது முதலில்", sort_salary:"அதிக சம்பளம் முதலில்",
+ post_title:"வேலை வெளியிடுங்கள்", post_sub:"உங்கள் நிறுவன விவரங்கள் மற்றும் வேலை தகவல்களை நிரப்பி, சரியான பணியாளர்களை விரைவாகக் கண்டறியுங்கள்.",
+ post_sec1:"நிறுவன விவரங்கள்", post_sec2:"வேலை விவரங்கள்", post_sec3:"திட்டத்தைத் தேர்ந்தெடுங்கள்",
+ lbl_company_name:"நிறுவனத்தின் பெயர்", lbl_industry:"தொழில் துறை", lbl_contact_person:"தொடர்பு நபர்", lbl_designation:"பதவி",
+ lbl_email:"மின்னஞ்சல்", lbl_phone:"தொலைபேசி எண் / WhatsApp", lbl_city:"நகரம் / மாவட்டம்", lbl_website:"இணையதளம் (விருப்பம்)", lbl_about:"நிறுவனத்தைப் பற்றி",
+ lbl_job_title:"பணி பெயர்", lbl_category:"துறை வகை", lbl_job_type:"வேலை வகை", lbl_experience:"அனுபவம் தேவை",
+ jt_full:"முழு நேரம்", jt_part:"பகுதி நேரம்", jt_contract:"ஒப்பந்த அடிப்படை", jt_internship:"பயிற்சி (Internship)", jt_daily:"தினக்கூலி",
+ exp_fresher:"புதியவர் (Fresher)", yrs:"ஆண்டுகள்",
+ lbl_salary_min:"குறைந்தபட்ச சம்பளம் (₹/மாதம்)", lbl_salary_max:"அதிகபட்ச சம்பளம் (₹/மாதம்)", lbl_vacancies:"காலியிடங்கள் எண்ணிக்கை",
+ lbl_deadline:"விண்ணப்ப கடைசி தேதி", lbl_skills:"தேவையான திறமைகள் (காமா பிரித்து)", lbl_description:"பணி விவரம்",
+ btn_post_job:"வேலையை வெளியிடு",
+ post_success_t:"வேலை வெற்றிகரமாக வெளியிடப்பட்டது!", post_success_d1:"உங்கள் குறிப்பு எண்:", post_success_d2:"எங்கள் குழு 24 மணி நேரத்தில் உங்கள் பதிவை சரிபார்த்து, வேலையை நேரடியாக வெளியிடும். மேலும் தகவலுக்கு உங்கள் மின்னஞ்சலை பரிசோதிக்கவும்.",
+ cand_title:"உங்கள் சுயவிவரத்தை உருவாக்குங்கள்", cand_sub:"உங்கள் விவரங்களை நிரப்பி, ரெஸ்யூமை பதிவேற்றி, நிறுவனங்களால் எளிதாகக் கண்டுபிடிக்கப்படுங்கள்.",
+ cand_sec1:"தனிப்பட்ட விவரங்கள்", cand_sec2:"கல்வி & பணி விவரம்", cand_sec3:"ரெஸ்யூமை பதிவேற்றவும்",
+ lbl_full_name:"முழு பெயர்", lbl_dob:"பிறந்த தேதி", lbl_gender:"பாலினம்", g_male:"ஆண்", g_female:"பெண்", g_other:"மற்றவை",
+ lbl_mobile:"மொபைல் எண்", lbl_address:"முழு முகவரி",
+ lbl_qualification:"கல்வித் தகுதி", lbl_experience_yrs:"பணி அனுபவம் (ஆண்டுகள்)", lbl_pref_category:"விருப்பமான துறை",
+ lbl_expected_salary:"எதிர்பார்க்கும் சம்பளம் (₹/மாதம்)", lbl_key_skills:"முக்கிய திறமைகள் (காமா பிரித்து)",
+ upload_txt1b:"கிளிக் செய்து பதிவேற்றவும்", upload_txt1:" அல்லது இழுத்து விடவும்", upload_hint:"PDF, DOC, DOCX — அதிகபட்சம் 5MB",
+ btn_create_profile:"சுயவிவரத்தை உருவாக்கு",
+ cand_success_t:"சுயவிவரம் வெற்றிகரமாக உருவாக்கப்பட்டது!", cand_success_d1:"உங்கள் விண்ணப்பதாரர் ஐடி:",
+ cand_success_d2:"உங்கள் திறமைக்கு பொருந்தும் வேலை வாய்ப்புகள் கிடைத்தவுடன் SMS / WhatsApp மூலம் தெரிவிக்கப்படும்.",
+ price_title:"வேலை பதிவிட கட்டணத் திட்டங்கள்", price_sub:"உங்கள் தேவைக்கு ஏற்ற திட்டத்தைத் தேர்ந்தெடுத்து, சரியான பணியாளர்களை விரைவாகக் கண்டறியுங்கள்.",
+ faq_title:"அடிக்கடி கேட்கப்படும் கேள்விகள்",
+ track_title:"உங்கள் விண்ணப்ப நிலையைப் பாருங்கள்", track_sub:"உங்கள் குறிப்பு எண் (Reference ID) அல்லது பதிவு செய்த மொபைல் எண்ணை உள்ளிடவும்.",
+ btn_track:"நிலை பார்", track_hint:"உதாரணத்திற்கு <strong>TJ-10234</strong> அல்லது <strong>CN-10056</strong> என தட்டச்சு செய்து பாருங்கள்.",
+ foot_about:"தமிழ்நாட்டின் முன்னணி இருமொழி (தமிழ் + English) வேலை வாய்ப்பு போர்ட்டல். நிறுவனங்களையும் திறமையான பணியாளர்களையும் இணைக்கிறோம்.",
+ foot_h1:"பணி தேடுபவர்", foot_l1:"வேலை தேடு", foot_l2:"சுயவிவரம் உருவாக்கு", foot_l3:"விண்ணப்ப நிலை",
+ foot_h2:"பணியமர்த்துபவர்", foot_l4:"வேலை பதிவிடு", foot_l5:"கட்டணத் திட்டங்கள்",
+ foot_h3:"தொடர்பு", foot_addr:"சென்னை, தமிழ்நாடு",
+ foot_copy:"© 2026 TamilJobs. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.", foot_made:"🌴 தமிழகத்திற்காக, தமிழகத்துடன் உருவாக்கப்பட்டது",
+ posted_today:"இன்று", posted_days:"நாட்களுக்கு முன்", plan_month:"/மாதம்", plan_free:"₹0", best_tag:"பிரபலமானது",
+},
+en:{
+ brand_en:"Tamil<span class=\"dot\">Jobs</span>", nav_home:"Home", nav_find:"Find Jobs", nav_post:"Post a Job",
+ nav_candidate:"Candidates", nav_pricing:"Pricing", nav_track:"Track Status", nav_post_cta:"Post a Job",
+ hero_eyebrow:"🌴 Tamil Nadu's #1 Job Portal",
+ hero_title:"Your <span data-i18n-inline=\"hero_title_span\">next job</span> is waiting right here",
+ hero_title_span:"next job",
+ hero_sub:"Discover openings from 1000+ companies across Chennai, Madurai, Coimbatore, Trichy and all of Tamil Nadu.",
+ search_keyword_ph:"Job title / skill (e.g. Sales, Tailor)",
+ opt_all_locations:"All Locations", btn_search:"Search Jobs",
+ stat_jobs:"Active Jobs", stat_companies:"Registered Companies", stat_candidates:"Candidate Profiles", stat_districts:"Districts Covered",
+ badge1:"✅ Free Registration", badge2:"🛡️ Verified Companies", badge3:"📱 SMS / WhatsApp Alerts",
+ cat_title:"Popular Job Categories", cat_sub:"Choose the field that suits you best",
+ feat_title:"Featured Job Openings", feat_sub:"Freshly added vacancies from trusted companies", feat_more:"View all →",
+ how_title:"How It Works", how_sub:"Find a job or hire great people in 3 simple steps",
+ how1_t:"Create Your Profile", how1_d:"Fill your details & upload your resume — takes just 2 minutes.",
+ how2_t:"Discover Matching Jobs", how2_d:"Filter by location, salary and category to find the right fit.",
+ how3_t:"Apply With One Click", how3_d:"Apply directly to companies and track your application status.",
+ cta_title:"Need to hire for your company?", cta_sub:"Post a job for free today and reach thousands of skilled candidates across Tamil Nadu.", cta_btn:"Post a Job Now →",
+ find_title:"Find Jobs", find_sub:"Choose from thousands of openings across Tamil Nadu that match your skills.",
+ filter_title:"Filters", filter_keyword:"Skill / Job Title", search_keyword_ph2:"e.g. Driver, Accountant",
+ filter_location:"Location", filter_category:"Category", opt_all_cats:"All Categories", filter_type:"Job Type", btn_apply_filter:"Apply Filters",
+ sort_new:"Newest First", sort_salary:"Highest Salary First",
+ post_title:"Post a Job", post_sub:"Fill in your company details and job information to find the right candidates quickly.",
+ post_sec1:"Company Details", post_sec2:"Job Details", post_sec3:"Choose a Plan",
+ lbl_company_name:"Company Name", lbl_industry:"Industry", lbl_contact_person:"Contact Person", lbl_designation:"Designation",
+ lbl_email:"Email Address", lbl_phone:"Phone Number / WhatsApp", lbl_city:"City / District", lbl_website:"Website (optional)", lbl_about:"About the Company",
+ lbl_job_title:"Job Title", lbl_category:"Category", lbl_job_type:"Job Type", lbl_experience:"Experience Required",
+ jt_full:"Full-time", jt_part:"Part-time", jt_contract:"Contract Basis", jt_internship:"Internship", jt_daily:"Daily Wage",
+ exp_fresher:"Fresher", yrs:"years",
+ lbl_salary_min:"Minimum Salary (₹/month)", lbl_salary_max:"Maximum Salary (₹/month)", lbl_vacancies:"Number of Vacancies",
+ lbl_deadline:"Application Deadline", lbl_skills:"Required Skills (comma separated)", lbl_description:"Job Description",
+ btn_post_job:"Post the Job",
+ post_success_t:"Job posted successfully!", post_success_d1:"Your reference number:", post_success_d2:"Our team will review and publish your listing within 24 hours. Please check your email for further updates.",
+ cand_title:"Build Your Candidate Profile", cand_sub:"Fill your details, upload your resume, and get discovered by companies easily.",
+ cand_sec1:"Personal Details", cand_sec2:"Education & Work Details", cand_sec3:"Upload Your Resume",
+ lbl_full_name:"Full Name", lbl_dob:"Date of Birth", lbl_gender:"Gender", g_male:"Male", g_female:"Female", g_other:"Other",
+ lbl_mobile:"Mobile Number", lbl_address:"Full Address",
+ lbl_qualification:"Educational Qualification", lbl_experience_yrs:"Work Experience (years)", lbl_pref_category:"Preferred Category",
+ lbl_expected_salary:"Expected Salary (₹/month)", lbl_key_skills:"Key Skills (comma separated)",
+ upload_txt1b:"Click to upload", upload_txt1:" or drag and drop", upload_hint:"PDF, DOC, DOCX — up to 5MB",
+ btn_create_profile:"Create Profile",
+ cand_success_t:"Profile created successfully!", cand_success_d1:"Your Candidate ID:",
+ cand_success_d2:"You'll be notified by SMS / WhatsApp as soon as matching jobs are found for your profile.",
+ price_title:"Job Posting Pricing Plans", price_sub:"Choose the plan that fits your hiring needs and find the right candidates faster.",
+ faq_title:"Frequently Asked Questions",
+ track_title:"Track Your Application Status", track_sub:"Enter your Reference ID or registered mobile number below.",
+ btn_track:"Track Status", track_hint:"Try typing <strong>TJ-10234</strong> or <strong>CN-10056</strong> as an example.",
+ foot_about:"Tamil Nadu's leading bilingual (Tamil + English) job portal. Connecting companies with skilled candidates.",
+ foot_h1:"Job Seekers", foot_l1:"Find Jobs", foot_l2:"Build Profile", foot_l3:"Application Status",
+ foot_h2:"Employers", foot_l4:"Post a Job", foot_l5:"Pricing Plans",
+ foot_h3:"Contact", foot_addr:"Chennai, Tamil Nadu",
+ foot_copy:"© 2026 TamilJobs. All rights reserved.", foot_made:"🌴 Made for Tamil Nadu, with Tamil Nadu",
+ posted_today:"Today", posted_days:"days ago", plan_month:"/month", plan_free:"₹0", best_tag:"Most Popular",
+},
+};
+
+let LANG = 'ta';
+let selectedPlan = 'standard';
+
+/* ============================================================
+   RENDER HELPERS
+============================================================ */
+function t(key){ return I18N[LANG][key] ?? key; }
+function co_name(c){ return LANG==='ta' ? c.ta : c.en; }
+function cat_name(c){ return LANG==='ta' ? c.ta : c.en; }
+function jt_name(j){ return LANG==='ta' ? j.ta : j.en; }
+
+function applyStaticI18n(){
+  document.documentElement.lang = LANG === 'ta' ? 'ta' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(I18N[LANG][key] !== undefined){ el.innerHTML = I18N[LANG][key]; }
+  });
+  document.querySelectorAll('[data-i18n-inline]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-inline');
+    if(I18N[LANG][key] !== undefined){ el.textContent = I18N[LANG][key]; }
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-ph');
+    if(I18N[LANG][key] !== undefined){ el.setAttribute('placeholder', I18N[LANG][key]); }
+  });
+  document.getElementById('btn-ta').classList.toggle('active', LANG==='ta');
+  document.getElementById('btn-en').classList.toggle('active', LANG==='en');
+}
+
+function fillSelectOptions(){
+  // category selects
+  const catOptsHtml = CATEGORIES.map((c,i)=>`<option value="${i}">${cat_name(c)}</option>`).join('');
+  ['filterCategory','postCategory','candCategory'].forEach(id=>{
+    const el = document.getElementById(id);
+    const allOpt = id==='filterCategory' ? `<option value="" data-i18n="opt_all_cats">${t('opt_all_cats')}</option>` : '';
+    el.innerHTML = allOpt + catOptsHtml;
+  });
+  // industry select (reuse categories as industries loosely + a few extra)
+  const industryList = CATEGORIES.map(c=>cat_name(c));
+  document.getElementById('postIndustry').innerHTML = industryList.map(n=>`<option>${n}</option>`).join('');
+  // city selects
+  const cityHtml = CITIES.map(c=>`<option>${c}</option>`).join('');
+  document.getElementById('postCity').innerHTML = cityHtml;
+  document.getElementById('candCity').innerHTML = cityHtml;
+}
+
+function renderCategories(){
+  const grid = document.getElementById('catGrid');
+  grid.innerHTML = CATEGORIES.map((c,i)=>`
+    <div class="cat-card" data-cat="${i}">
+      <div class="cat-icon">${c.icon}</div>
+      <h4>${cat_name(c)}</h4>
+      <div class="count">${c.count.toLocaleString()} ${LANG==='ta' ? 'வேலைகள்' : 'jobs'}</div>
+    </div>`).join('');
+  grid.querySelectorAll('.cat-card').forEach(card=>{
+    card.addEventListener('click', ()=>{
+      const idx = card.getAttribute('data-cat');
+      document.getElementById('filterCategory').value = idx;
+      switchView('find');
+      runFilter();
+    });
+  });
+}
+
+function jobCardHtml(j, idx){
+  const co = COMPANIES[j.co];
+  const cat = CATEGORIES[j.cat];
+  const jt = JOB_TYPES[j.type];
+  const postedTxt = j.days === 0 ? t('posted_today') : `${j.days} ${t('posted_days')}`;
+  return `
+  <div class="job-card">
+    ${j.featured ? `<span class="featured-tag" style="position:absolute;top:16px;right:16px;">⭐ ${LANG==='ta'?'சிறப்பு':'Featured'}</span>` : ''}
+    <div class="job-top">
+      <div class="job-co">
+        <div class="co-badge" style="background:${co.color};">${co.init}</div>
+        <div>
+          <div class="job-title">${LANG==='ta' ? j.titleTa : j.titleEn}</div>
+          <div class="job-co-name">${co_name(co)} · ${j.city}</div>
+        </div>
+      </div>
+    </div>
+    <div class="job-meta">
+      <span class="chip type">${jt_name(jt)}</span>
+      <span class="chip">${cat_name(cat)}</span>
+    </div>
+    <div class="job-salary">₹${j.min.toLocaleString()} - ₹${j.max.toLocaleString()} <span style="font-size:11px;color:var(--ink-soft);font-weight:600;">/${LANG==='ta'?'மாதம்':'month'}</span></div>
+    <div class="perforation">
+      <span class="job-posted">${postedTxt}</span>
+      <button class="apply-btn" data-jobidx="${idx}">${LANG==='ta' ? 'விண்ணப்பி' : 'Apply Now'}</button>
+    </div>
+  </div>`;
+}
+
+function renderFeatured(){
+  const wrap = document.getElementById('featuredJobs');
+  const featured = JOBS.map((j,i)=>({j,i})).filter(o=>o.j.featured).slice(0,6);
+  wrap.innerHTML = featured.map(o=>jobCardHtml(o.j,o.i)).join('');
+  attachApplyHandlers(wrap);
+}
+
+function attachApplyHandlers(scope){
+  scope.querySelectorAll('.apply-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      switchView('candidate');
+      const box = document.getElementById('candidateForm');
+      box.scrollIntoView({behavior:'smooth'});
+    });
+  });
+}
+
+let activeTypeFilters = new Set();
+
+function renderTypeChips(){
+  const wrap = document.getElementById('filterTypeChips');
+  wrap.innerHTML = JOB_TYPES.map((jt,i)=>`<span class="chip-toggle ${activeTypeFilters.has(i)?'on':''}" data-type="${i}">${jt_name(jt)}</span>`).join('');
+  wrap.querySelectorAll('.chip-toggle').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      const i = parseInt(chip.getAttribute('data-type'));
+      if(activeTypeFilters.has(i)) activeTypeFilters.delete(i); else activeTypeFilters.add(i);
+      renderTypeChips();
+    });
+  });
+}
+
+function runFilter(){
+  const kw = (document.getElementById('filterKeyword').value || '').toLowerCase();
+  const loc = document.getElementById('filterLocation').value;
+  const cat = document.getElementById('filterCategory').value;
+  const sortVal = document.getElementById('sortJobs').value;
+
+  let results = JOBS.map((j,i)=>({j,i})).filter(o=>{
+    const j = o.j;
+    const matchKw = !kw || j.titleEn.toLowerCase().includes(kw) || j.titleTa.includes(kw) || COMPANIES[j.co].en.toLowerCase().includes(kw);
+    const matchLoc = !loc || j.city === loc;
+    const matchCat = cat === '' || parseInt(cat) === j.cat;
+    const matchType = activeTypeFilters.size === 0 || activeTypeFilters.has(j.type);
+    return matchKw && matchLoc && matchCat && matchType;
+  });
+
+  if(sortVal === 'salary'){ results.sort((a,b)=> b.j.max - a.j.max); }
+  else { results.sort((a,b)=> a.j.days - b.j.days); }
+
+  document.getElementById('resultCount').textContent = LANG==='ta'
+    ? `${results.length} வேலைகள் கிடைத்தன`
+    : `${results.length} jobs found`;
+
+  const list = document.getElementById('findJobList');
+  if(results.length === 0){
+    list.innerHTML = `<div style="padding:40px;text-align:center;color:var(--ink-soft);background:#fff;border-radius:14px;border:1px solid var(--line);">${LANG==='ta' ? 'பொருந்தும் வேலைகள் இல்லை. வடிகட்டியை மாற்றி முயற்சிக்கவும்.' : 'No matching jobs found. Try adjusting your filters.'}</div>`;
+    return;
+  }
+  list.innerHTML = results.map(o=>jobCardHtml(o.j,o.i)).join('');
+  attachApplyHandlers(list);
+}
+
+function renderPricing(){
+  const grid = document.getElementById('pricingGrid');
+  grid.innerHTML = PLANS.map(p=>{
+    const feats = LANG==='ta' ? p.featTa : p.featEn;
+    return `
+    <div class="price-card ${p.best?'hi':''}">
+      ${p.best ? `<span class="best-tag">${t('best_tag')}</span>` : ''}
+      <h3>${LANG==='ta'?p.nameTa:p.nameEn}</h3>
+      <div class="tagline">${p.period}</div>
+      <div class="amount">₹${p.price}<span>${p.price>0?t('plan_month'):''}</span></div>
+      <ul>${feats.map(f=>`<li><span class="ok">✓</span>${f}</li>`).join('')}</ul>
+      <button data-plankey="${p.key}">${LANG==='ta' ? 'இந்த திட்டத்தை தேர்வு செய்' : 'Choose this plan'}</button>
+    </div>`;
+  }).join('');
+  grid.querySelectorAll('button[data-plankey]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      selectedPlan = btn.getAttribute('data-plankey');
+      switchView('post');
+      renderPlanChoicesInPost();
+      document.getElementById('postPlanChoices').scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  });
+}
+
+function renderFaq(){
+  const wrap = document.getElementById('faqList');
+  wrap.innerHTML = FAQS.map(f=>`
+    <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;">
+      <div style="font-weight:700;font-size:14.5px;margin-bottom:6px;color:var(--maroon);">${LANG==='ta'?f.qTa:f.qEn}</div>
+      <div style="font-size:13.5px;color:var(--ink-soft);">${LANG==='ta'?f.aTa:f.aEn}</div>
+    </div>`).join('');
+}
+
+function renderPlanChoicesInPost(){
+  const wrap = document.getElementById('postPlanChoices');
+  wrap.innerHTML = PLANS.map(p=>{
+    const feats = LANG==='ta' ? p.featTa : p.featEn;
+    return `
+    <div class="plan-choice ${selectedPlan===p.key?'selected':''}" data-plankey="${p.key}">
+      ${p.best ? `<span class="best-tag">${t('best_tag')}</span>` : ''}
+      <h4>${LANG==='ta'?p.nameTa:p.nameEn}</h4>
+      <div class="price">₹${p.price}<span>${p.price>0?t('plan_month'):''}</span></div>
+      <ul>${feats.slice(0,3).map(f=>`<li>${f}</li>`).join('')}</ul>
+    </div>`;
+  }).join('');
+  wrap.querySelectorAll('.plan-choice').forEach(pc=>{
+    pc.addEventListener('click', ()=>{
+      selectedPlan = pc.getAttribute('data-plankey');
+      renderPlanChoicesInPost();
+    });
+  });
+}
+
+/* ============================================================
+   VIEW SWITCHING
+============================================================ */
+function switchView(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  document.querySelectorAll('[data-view]').forEach(btn=>{
+    btn.classList.toggle('active', btn.getAttribute('data-view')===name);
+  });
+  document.getElementById('mnavDrawer').classList.remove('open');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.querySelectorAll('[data-view]').forEach(el=>{
+  el.addEventListener('click', (e)=>{
+    e.preventDefault();
+    switchView(el.getAttribute('data-view'));
+  });
+});
+
+document.getElementById('mnavToggle').addEventListener('click', ()=>{
+  document.getElementById('mnavDrawer').classList.toggle('open');
+});
+
+/* ============================================================
+   LANGUAGE TOGGLE
+============================================================ */
+function fullRender(){
+  applyStaticI18n();
+  fillSelectOptions();
+  renderCategories();
+  renderFeatured();
+  renderTypeChips();
+  runFilter();
+  renderPricing();
+  renderFaq();
+  renderPlanChoicesInPost();
+}
+document.getElementById('btn-ta').addEventListener('click', ()=>{ LANG='ta'; fullRender(); });
+document.getElementById('btn-en').addEventListener('click', ()=>{ LANG='en'; fullRender(); });
+
+/* ============================================================
+   HOME SEARCH -> FIND VIEW
+============================================================ */
+document.getElementById('homeSearchBtn').addEventListener('click', ()=>{
+  document.getElementById('filterKeyword').value = document.getElementById('homeKeyword').value;
+  document.getElementById('filterLocation').value = document.getElementById('homeLocation').value;
+  switchView('find');
+  runFilter();
+});
+
+document.getElementById('applyFilters').addEventListener('click', runFilter);
+document.getElementById('sortJobs').addEventListener('change', runFilter);
+
+/* ============================================================
+   RESUME UPLOAD BOX
+============================================================ */
+const uploadBox = document.getElementById('resumeUploadBox');
+const fileInput = document.getElementById('resumeFileInput');
+uploadBox.addEventListener('click', ()=> fileInput.click());
+fileInput.addEventListener('change', ()=>{
+  if(fileInput.files.length){
+    document.getElementById('resumeFileName').textContent = '📎 ' + fileInput.files[0].name;
+  }
+});
+uploadBox.addEventListener('dragover', e=>{ e.preventDefault(); uploadBox.style.borderColor='var(--gold)'; });
+uploadBox.addEventListener('dragleave', ()=>{ uploadBox.style.borderColor='var(--line)'; });
+uploadBox.addEventListener('drop', e=>{
+  e.preventDefault();
+  uploadBox.style.borderColor='var(--line)';
+  if(e.dataTransfer.files.length){
+    fileInput.files = e.dataTransfer.files;
+    document.getElementById('resumeFileName').textContent = '📎 ' + e.dataTransfer.files[0].name;
+  }
+});
+
+/* ============================================================
+   FORM SUBMISSIONS
+============================================================ */
+document.getElementById('postJobForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const ref = 'TJ-' + Math.floor(10000 + Math.random()*89999);
+  document.getElementById('postRefId').textContent = ref;
+  const box = document.getElementById('postSuccessBox');
+  box.classList.add('show');
+  box.scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+document.getElementById('candidateForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const ref = 'CN-' + Math.floor(10000 + Math.random()*89999);
+  document.getElementById('candRefId').textContent = ref;
+  const box = document.getElementById('candSuccessBox');
+  box.classList.add('show');
+  box.scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+/* ============================================================
+   TRACK APPLICATION
+============================================================ */
+const SAMPLE_TRACK = {
+  'TJ-10234': {type:'job', stage:2},
+  'CN-10056': {type:'cand', stage:3},
+};
+function trackTimelineSteps(type){
+  if(type==='job'){
+    return LANG==='ta'
+      ? ['வேலை பதிவு பெறப்பட்டது','குழுவால் சரிபார்ப்பு','வேலை வெளியிடப்பட்டது','விண்ணப்பங்கள் வரத் தொடங்கியது']
+      : ['Job submitted','Under team review','Job published live','Applications started coming in'];
+  }
+  return LANG==='ta'
+    ? ['சுயவிவரம் உருவாக்கப்பட்டது','ரெஸ்யூமை பரிசோதிக்கப்பட்டது','நிறுவனங்களுக்கு பரிந்துரைக்கப்பட்டது','நேர்காணல் அழைப்பிற்காக காத்திருக்கிறது']
+    : ['Profile created','Resume verified','Recommended to companies','Awaiting interview call'];
+}
+document.getElementById('trackBtn').addEventListener('click', ()=>{
+  const val = document.getElementById('trackInput').value.trim().toUpperCase();
+  const found = SAMPLE_TRACK[val];
+  const tl = document.getElementById('trackTimeline');
+  const stageData = found || {type: val.startsWith('CN') ? 'cand' : 'job', stage: 1};
+  const steps = trackTimelineSteps(stageData.type);
+  tl.innerHTML = steps.map((s,i)=>{
+    const cls = i < stageData.stage ? 'done' : (i===stageData.stage ? 'current' : '');
+    const icon = i < stageData.stage ? '✓' : (i+1);
+    return `<div class="t-item ${cls}"><div class="t-dot">${icon}</div><div class="t-body"><h4>${s}</h4>${i===stageData.stage ? `<p>${LANG==='ta'?'தற்போதைய நிலை':'Current status'}</p>` : ''}</div></div>`;
+  }).join('');
+  tl.classList.add('show');
+});
+
+/* ============================================================
+   INIT
+============================================================ */
+fullRender();
+</script>
+</body>
+</html>
